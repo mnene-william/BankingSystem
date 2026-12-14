@@ -20,6 +20,13 @@ public abstract class BankAccount {
 
         this.transactionHistory = new ArrayList<>();
 
+        if (initialBalance > 0) {
+    transactionHistory.add(
+        new Transaction("DEPOSIT", initialBalance, balance,
+                        true, "Opening balance")
+    );
+}
+
        
     }
 

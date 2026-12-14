@@ -71,13 +71,12 @@ public class Main {
 
                     account = bank.searchAccount(number);
 
-                    if (account != null) {
-                        System.out.print("Enter amount to deposit: ");
-                        double amount = scanner.nextDouble();
-                        account.deposit(amount);
-                    } else {
-                        System.out.println("Account not found.");
-                    }
+                if (account != null) {
+                    account.addInterest();
+                    account.displayAccountInfo();
+                  } else {
+                    System.out.println("Account not found.");
+                  }
                     break;
 
                 case 3:
