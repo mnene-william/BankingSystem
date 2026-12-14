@@ -48,6 +48,21 @@ public abstract class BankAccount {
 
     public abstract double calculateInterest();
 
+    public void addInterest() {
+    double interest = calculateInterest();
+
+    if (interest > 0) {
+        balance += interest;
+
+        transactionHistory.add(
+            new Transaction("INTEREST", interest, balance,
+                            true, "Interest added")
+        );
+
+        System.out.println("Interest added: KSh " + interest);
+    }
+  }
+
     protected void deductBalance(double amount){
 
         balance -=amount;
