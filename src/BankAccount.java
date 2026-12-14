@@ -59,6 +59,12 @@ public abstract class BankAccount {
     );
     }
 
+    protected void recordFailedTransaction(String type, double amount, String note) {
+    transactionHistory.add(
+        new Transaction(type, amount, balance, false, note)
+    );
+}
+
     public String getAccountNumber() {
         return accountNumber;
     }
