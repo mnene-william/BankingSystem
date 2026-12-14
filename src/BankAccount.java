@@ -35,6 +35,8 @@ public class BankAccount {
 
         transactionHistory.add(new Transaction("DEPOSIT", amount));
 
-        
+        System.out.println("Deposit successful: Ksh " + amount);
+
+
     }
 }
