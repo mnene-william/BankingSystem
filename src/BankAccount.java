@@ -2,7 +2,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class BankAccount {
+public abstract class BankAccount {
     
 
     private String accountNumber;
@@ -53,10 +53,30 @@ public class BankAccount {
         balance -=amount;
     }
 
-    protected void recordTransaction(String tyoe, double amount){
+ protected void recordTransaction(String type, double amount) {
+        transactionHistory.add(new Transaction(type, amount));
+    }
 
-        transactionHistory.add(new Transaction(type, double amount))
+    public String getAccountNumber() {
+        return accountNumber;
+    }
 
+    public String getAccountHolder() {
+        return accountHolder;
+    }
 
+    public double getBalance() {
+        return balance;
+    }
+
+    public List<Transaction> getTransactionHistory() {
+        return transactionHistory;
+    }
+
+    public void displayAccountInfo() {
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Account Holder: " + accountHolder);
+        System.out.println("Balance: KSh " + balance);
     }
 }
+
