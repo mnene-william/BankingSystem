@@ -8,4 +8,15 @@ public class Bank {
     public Bank() {
         accounts = new ArrayList<>();
     }
+
+        public void registerAccount(BankAccount account) {
+
+        if (searchAccount(account.getAccountNumber()) != null) {
+            System.out.println("Account number already exists.");
+            return;
+        }
+
+        accounts.add(account);
+        System.out.println("Account registered successfully.");
+    }
 }
