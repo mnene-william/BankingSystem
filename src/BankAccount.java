@@ -41,6 +41,10 @@ public class BankAccount {
     }
 
     protected void validateDeposit(double amount){
-        
+
     }
+
+    public abstract boolean withdraw(double amount){}
+
+    public abstract double calc
 }
