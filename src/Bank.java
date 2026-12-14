@@ -19,4 +19,17 @@ public class Bank {
         accounts.add(account);
         System.out.println("Account registered successfully.");
     }
+
+        public BankAccount searchAccount(String accountNumber) {
+
+        for (BankAccount account : accounts) {
+
+            if (account.getAccountNumber().equals(accountNumber)) {
+                return account;
+            }
+        }
+
+        return null;
+    }
+
 }
