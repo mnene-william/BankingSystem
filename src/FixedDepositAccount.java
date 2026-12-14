@@ -1,18 +1,16 @@
 import java.time.LocalDate;
 
-public class FixedDepositAccount {
+public class FixedDepositAccount extends BankAccount {
 
     private static final double INTEREST_RATE = 0.08;
     private LocalDate maturityDate;
 
-    public FixedDepositAccount(String accountNumber, String accountHolder, double initialBalance, int termMonths) {
-                                
-                                
+    public FixedDepositAccount(String accountNumber, String accountHolder,
+                               double initialBalance, int termMonths) {
+
         super(accountNumber, accountHolder, initialBalance);
 
         this.maturityDate = LocalDate.now().plusMonths(termMonths);
-
-    
     }
 
     @Override
@@ -34,14 +32,13 @@ public class FixedDepositAccount {
         }
 
         deductBalance(amount);
-
         recordTransaction("WITHDRAWAL", amount);
 
         System.out.println("Fixed deposit withdrawal successful: KSh " + amount);
-
         return true;
+    }
 
-         @Override
+    @Override
     public double calculateInterest() {
         return getBalance() * INTEREST_RATE;
     }
@@ -49,5 +46,4 @@ public class FixedDepositAccount {
     public LocalDate getMaturityDate() {
         return maturityDate;
     }
-}
 }
