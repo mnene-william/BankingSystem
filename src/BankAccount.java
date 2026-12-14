@@ -53,8 +53,10 @@ public abstract class BankAccount {
         balance -=amount;
     }
 
- protected void recordTransaction(String type, double amount) {
-        transactionHistory.add(new Transaction(type, amount));
+    protected void recordTransaction(String type, double amount) {
+        
+        transactionHistory.add(new Transaction(type, amount, balance, true, "Transaction successful")
+    );
     }
 
     public String getAccountNumber() {
