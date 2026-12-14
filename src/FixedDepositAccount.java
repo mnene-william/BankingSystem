@@ -5,8 +5,7 @@ public class FixedDepositAccount extends BankAccount {
     private static final double INTEREST_RATE = 0.08;
     private LocalDate maturityDate;
 
-    public FixedDepositAccount(String accountNumber, String accountHolder,
-                               double initialBalance, int termMonths) {
+    public FixedDepositAccount(String accountNumber, String accountHolder, double initialBalance, int termMonths) {
 
         super(accountNumber, accountHolder, initialBalance);
 
