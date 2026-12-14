@@ -22,4 +22,12 @@ public class BankAccount {
 
        
     }
+
+    public void deposit(double amount){
+
+        if (amount <=0) {
+
+            throw new IllegalArgumentException("Deposit Amount must be greater than zero.");
+        }
+    }
 }
