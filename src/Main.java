@@ -8,7 +8,7 @@ public class Main {
 
         int choice;
 
-                do {
+        do {
             System.out.println("\n===== ZODIACS BANKING SYSTEM =====");
             System.out.println("1. Register Account");
             System.out.println("2. Deposit Money");
