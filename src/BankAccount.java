@@ -39,4 +39,8 @@ public class BankAccount {
 
 
     }
+
+    protected void validateDeposit(double amount){
+        
+    }
 }
