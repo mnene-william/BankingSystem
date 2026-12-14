@@ -44,7 +44,19 @@ public class BankAccount {
 
     }
 
-    public abstract boolean withdraw(double amount){}
+    public abstract boolean withdraw(double amount);
 
-    public abstract double calc
+    public abstract double calculateInterest();
+
+    protected void deductBalance(double amount){
+
+        balance -=amount;
+    }
+
+    protected void recordTransaction(String tyoe, double amount){
+
+        transactionHistory.add(new Transaction(type, double amount))
+
+
+    }
 }
