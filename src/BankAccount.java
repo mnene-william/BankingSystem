@@ -33,7 +33,7 @@ public abstract class BankAccount {
         validateDeposit(amount);
         balance +=amount;
 
-        transactionHistory.add(new Transaction("DEPOSIT", amount));
+        transactionHistory.add(new Transaction("DEPOSIT", amount, balance, true, "Deposit successful"));
 
         System.out.println("Deposit successful: Ksh " + amount);
 
