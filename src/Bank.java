@@ -32,7 +32,7 @@ public class Bank {
         return null;
     }
 
-        // Display all registered accounts
+       
     public void displayAllAccounts() {
 
         if (accounts.isEmpty()) {
@@ -41,6 +41,7 @@ public class Bank {
         }
 
         for (BankAccount account : accounts) {
+
             account.displayAccountInfo();
             System.out.println("----------------------");
         }
