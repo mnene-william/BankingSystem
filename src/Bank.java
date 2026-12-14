@@ -47,4 +47,30 @@ public class Bank {
         }
     }
 
+     public void displayTransactionHistory(String accountNumber) {
+
+        BankAccount account = searchAccount(accountNumber);
+
+        if (account == null) {
+            System.out.println("Account not found.");
+            return;
+        }
+
+        System.out.println("Transaction History for " + accountNumber);
+
+        if (account.getTransactionHistory().isEmpty()) {
+            System.out.println("No transactions recorded.");
+            return;
+        }
+
+        for (Transaction transaction : account.getTransactionHistory()) {
+            transaction.displayTransaction();
+        }
+    }
+
+ 
+    public int getAccountCount() {
+        return accounts.size();
+    }
 }
+
