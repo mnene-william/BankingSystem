@@ -27,4 +27,26 @@ public class FixedDepositAccount {
             System.out.println("Withdrawal denied. Fixed deposit has not matured.");
             return false;
         }
+
+        if (amount > getBalance()) {
+            System.out.println("Insufficient balance.");
+            return false;
+        }
+
+        deductBalance(amount);
+
+        recordTransaction("WITHDRAWAL", amount);
+
+        System.out.println("Fixed deposit withdrawal successful: KSh " + amount);
+
+        return true;
+
+         @Override
+    public double calculateInterest() {
+        return getBalance() * INTEREST_RATE;
+    }
+
+    public LocalDate getMaturityDate() {
+        return maturityDate;
+    }
 }
