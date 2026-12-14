@@ -16,7 +16,9 @@ public class BankAccount {
 
         this.accountNumber = accountNumber;
         this.accountHolder = accountHolder;
-        this.balance = initialBalance
+        this.balance = initialBalance;
+
+        this.transactionHistory = new ArrayList<>();
 
        
     }
