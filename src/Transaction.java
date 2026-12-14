@@ -12,4 +12,10 @@ public class Transaction {
         this.amount = amount;
         this.date = LocalDateTime.now();
     }
+
+    public void displayTransaction() {
+        System.out.println("Type: " + type);
+        System.out.println("Amount: KSh " + amount);
+        System.out.println("Date: " + date);
+    }
 }
