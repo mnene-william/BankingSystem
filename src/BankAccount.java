@@ -29,5 +29,12 @@ public class BankAccount {
 
             throw new IllegalArgumentException("Deposit Amount must be greater than zero.");
         }
+
+        validateDeposit(amount);
+        balance +=amount;
+
+        transactionHistory.add(new Transaction("DEPOSIT", amount));
+
+        
     }
 }
