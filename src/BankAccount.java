@@ -1,82 +1,59 @@
 
-import java.util.ArrayList;
-import java.util.List;
+import java.time.LocalDateTime;
 
-public abstract class BankAccount {
-    
+public class Transaction {
 
-    private String accountNumber;
-    private String accountHolder;
-    private double balance;
+    private static int counter = 1000;
 
+    private final String id = "TXN" + (++counter);
+    private final String type;
+    private final double amount;
+    private final double balanceAfter;
+    private final boolean successful;
+    private final String note;
+    private final LocalDateTime time = LocalDateTime.now().withNano(0);
 
-    private List<Transaction> transactionHistory;
+    public Transaction(String type, double amount, double balanceAfter,
+                       boolean successful, String note) {
 
-    public BankAccount(String accountNumber, String accountHolder, double initialBalance){
-
-        this.accountNumber = accountNumber;
-        this.accountHolder = accountHolder;
-        this.balance = initialBalance;
-
-        this.transactionHistory = new ArrayList<>();
-
-       
+        this.type = type;
+        this.amount = amount;
+        this.balanceAfter = balanceAfter;
+        this.successful = successful;
+        this.note = note;
     }
 
-    public void deposit(double amount){
-
-        if (amount <=0) {
-
-            throw new IllegalArgumentException("Deposit Amount must be greater than zero.");
-        }
-
-        validateDeposit(amount);
-        balance +=amount;
-
-        transactionHistory.add(new Transaction("DEPOSIT", amount));
-
-        System.out.println("Deposit successful: Ksh " + amount);
-
-
+    public String getId() {
+        return id;
     }
 
-    protected void validateDeposit(double amount){
-
+    public String getType() {
+        return type;
     }
 
-    public abstract boolean withdraw(double amount);
-
-    public abstract double calculateInterest();
-
-    protected void deductBalance(double amount){
-
-        balance -=amount;
+    public double getAmount() {
+        return amount;
     }
 
- protected void recordTransaction(String type, double amount) {
-        transactionHistory.add(new Transaction(type, amount));
+    public double getBalanceAfter() {
+        return balanceAfter;
     }
 
-    public String getAccountNumber() {
-        return accountNumber;
+    public boolean isSuccessful() {
+        return successful;
     }
 
-    public String getAccountHolder() {
-        return accountHolder;
+    public String getNote() {
+        return note;
     }
 
-    public double getBalance() {
-        return balance;
+    @Override
+    public String toString() {
+        return String.format("%s | %s | %-10s | %9.2f | balance %9.2f | %s | %s", id, time, type, amount, balanceAfter,successful ? "SUCCESS" : "FAILED", note);
     }
 
-    public List<Transaction> getTransactionHistory() {
-        return transactionHistory;
-    }
-
-    public void displayAccountInfo() {
-        System.out.println("Account Number: " + accountNumber);
-        System.out.println("Account Holder: " + accountHolder);
-        System.out.println("Balance: KSh " + balance);
+    public void displayTransaction() {
+        System.out.println(toString());
     }
 }
 
