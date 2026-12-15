@@ -1,7 +1,8 @@
+
 import java.util.Scanner;
 
 public class Main {
-        public static void main(String[] args) {
+    public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
         Bank bank = new Bank();
@@ -71,12 +72,13 @@ public class Main {
 
                     account = bank.searchAccount(number);
 
-                if (account != null) {
-                    account.addInterest();
-                    account.displayAccountInfo();
-                  } else {
-                    System.out.println("Account not found.");
-                  }
+                    if (account != null) {
+                        System.out.print("Enter amount to deposit: ");
+                        double amount = scanner.nextDouble();
+                        account.deposit(amount);
+                    } else {
+                        System.out.println("Account not found.");
+                    }
                     break;
 
                 case 3:
@@ -101,9 +103,8 @@ public class Main {
                     account = bank.searchAccount(number);
 
                     if (account != null) {
-                        System.out.println(
-                            "Interest: KSh " + account.calculateInterest()
-                        );
+                        account.addInterest();
+                        account.displayAccountInfo();
                     } else {
                         System.out.println("Account not found.");
                     }
@@ -146,5 +147,6 @@ public class Main {
         scanner.close();
     }
 }
+
     
 
